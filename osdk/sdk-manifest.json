@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-812-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic8129",
+  "ontologySha256": "c8e5c223a39eeb665918d9daa60c8aac12b7712004933819619191574a37fe23",
+  "ontologyMetadataSha256": "569ec0947c9f36a7901432e3bfdf78a4499bb654f48156f59108d5624c761aa8",
+  "sdkTreeSha256": "f3b676da4b612044a48e34bee37e9fa3627bfcfc2cb00ad1e5fd5d50e9994649",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "cde31ad1270706eea4ee72acc0b99306dd53367eda974282de121444bb1a8137"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "184e3925a4b1f4df1cac7436657f62c733750da9324ef3e7959e5a495a752f09"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "dfcfbdc0e5c2045c28b2e9ca80e507728471aab13050066df9b7501e51ed7431"
+    },
+    {
+      "path": "sdk/ontology/actions/completeCleaningJob.ts",
+      "sha256": "e059dccbdcb19e83780a79d41984654280b0c15447d31c1fd18ec3c2067b199f"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchCleaningCrew.ts",
+      "sha256": "ce31c5571d4e115d7ab8f8f9466e28a5b8aa9283ca41a1d27428161faaa9296a"
+    },
+    {
+      "path": "sdk/ontology/actions/flagSafetyConcern.ts",
+      "sha256": "05fde14cc77c01e2ac80acb301fffd135b1d29b108716ed6d78cb658be68f93f"
+    },
+    {
+      "path": "sdk/ontology/actions/placeChemicalOrder.ts",
+      "sha256": "f29d0042bab28d97a23b092addfdb05f1b339fedf49001c1c21cae0ad5c8d8fb"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleEquipmentInspection.ts",
+      "sha256": "8cb1fe6df1f262d91d358aa504e0241a0a31b2de3c5ab0b554944a4cd9682b7e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e037a35bc97d38f16c721a2917a6082c923b2a9eead5e6c95cebebb262c1ee2d"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a20365caf1a2cebf49d61cc3dffd4fe1e331c67912b2b26c46d720b18ca8c232"
+    },
+    {
+      "path": "sdk/ontology/objects/ChemicalSupplyOrder.ts",
+      "sha256": "1233bf979dd65b2a121c3b552b527e9d66fb6965c66328b5cec3b1809d759058"
+    },
+    {
+      "path": "sdk/ontology/objects/CleaningCrew.ts",
+      "sha256": "a80416cf7ac1e75b506fa42aa70c0121575fdca6e4a8ab84441ea1d8f655a055"
+    },
+    {
+      "path": "sdk/ontology/objects/CleaningEquipment.ts",
+      "sha256": "0cccd6eaebb6944304fa789625ee8c900f506e700cabb83f5d1e0cc1cad475f3"
+    },
+    {
+      "path": "sdk/ontology/objects/CleaningJob.ts",
+      "sha256": "53c79b8de1ea352d6d9031eca73066c377f710e7f5ced55274794d6c81c39b98"
+    },
+    {
+      "path": "sdk/ontology/objects/CleaningSite.ts",
+      "sha256": "21c3f529cf6a47932956468450e78b54b15f6fa0ddbfc3840c5fdf8cb70db185"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyConcern.ts",
+      "sha256": "f1613268700c04f8b37345bc9c9e018b059e5d592c7dd1ec7dfdc9f4671a1f9b"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
