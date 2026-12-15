@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8129
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.industrialcleaningops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8129")
+  (:iri-base "https://itonami.cloud/ns/industrial-cleaning-ops#")
+
+  (class :industrial-cleaning-ops/CleaningJob
+    (:extends [:kotoba/Resource])
+    (:implements [:industrial-cleaning-ops/DomainGovernedArtifact])
+    (:primary-key :industrial-cleaning-ops/entityId)
+    (:required [:industrial-cleaning-ops/entityId :industrial-cleaning-ops/jobCode :industrial-cleaning-ops/siteName :industrial-cleaning-ops/scheduledStart :industrial-cleaning-ops/scheduledEnd :industrial-cleaning-ops/status :industrial-cleaning-ops/completionPercent])
+    (:invariant "A CleaningJob must transition through pending -> in-progress -> completed; cancelled is terminal from pending only.")
+    (:meaning "governor"))
+
+  (class :industrial-cleaning-ops/CleaningCrew
+    (:extends [:kotoba/Resource])
+    (:implements [:industrial-cleaning-ops/DomainGovernedArtifact])
+    (:primary-key :industrial-cleaning-ops/entityId)
+    (:required [:industrial-cleaning-ops/entityId :industrial-cleaning-ops/crewName :industrial-cleaning-ops/crewSize :industrial-cleaning-ops/certifications :industrial-cleaning-ops/availabilityStart :industrial-cleaning-ops/availabilityEnd :industrial-cleaning-ops/isActive])
+    (:invariant "A crew cannot be dispatched to a hazardous job unless all members hold valid confined-space or hazmat certifications.")
+    (:meaning "advisor"))
+
+  (class :industrial-cleaning-ops/ChemicalSupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:industrial-cleaning-ops/DomainGovernedArtifact])
+    (:primary-key :industrial-cleaning-ops/entityId)
+    (:required [:industrial-cleaning-ops/entityId :industrial-cleaning-ops/orderCode :industrial-cleaning-ops/vendorName :industrial-cleaning-ops/orderDate :industrial-cleaning-ops/expectedDelivery :industrial-cleaning-ops/totalCost :industrial-cleaning-ops/isHazmatCertified])
+    (:invariant "Chemical supply orders for hazmat materials require vendor hazmatCertified=true before order placement.")
+    (:meaning "governor"))
+
+  (class :industrial-cleaning-ops/SafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:industrial-cleaning-ops/DomainGovernedArtifact])
+    (:primary-key :industrial-cleaning-ops/entityId)
+    (:required [:industrial-cleaning-ops/entityId :industrial-cleaning-ops/concernType :industrial-cleaning-ops/severity :industrial-cleaning-ops/reportedAt :industrial-cleaning-ops/resolvedAt :industrial-cleaning-ops/isResolved :industrial-cleaning-ops/notes])
+    (:invariant "Safety concerns with severity=critical must be resolved within 24 hours or escalate to site management.")
+    (:meaning "governor"))
+
+  (class :industrial-cleaning-ops/CleaningEquipment
+    (:extends [:kotoba/Resource])
+    (:implements [:industrial-cleaning-ops/DomainGovernedArtifact])
+    (:primary-key :industrial-cleaning-ops/entityId)
+    (:required [:industrial-cleaning-ops/entityId :industrial-cleaning-ops/equipmentTag :industrial-cleaning-ops/equipmentType :industrial-cleaning-ops/lastInspection :industrial-cleaning-ops/nextInspectionDue :industrial-cleaning-ops/operationalHours :industrial-cleaning-ops/isOperational])
+    (:invariant "Equipment with isOperational=false or nextInspectionDue expired cannot be assigned to any active crew.")
+    (:meaning "advisor"))
+
+  (class :industrial-cleaning-ops/CleaningSite
+    (:extends [:kotoba/Resource])
+    (:implements [:industrial-cleaning-ops/DomainGovernedArtifact])
+    (:primary-key :industrial-cleaning-ops/entityId)
+    (:required [:industrial-cleaning-ops/entityId :industrial-cleaning-ops/siteCode :industrial-cleaning-ops/siteAddress :industrial-cleaning-ops/siteType :industrial-cleaning-ops/hazardLevel :industrial-cleaning-ops/requiresConfinedSpacePermit :industrial-cleaning-ops/lastAccessAudit])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A physical facility or location where industrial cleaning activities are performed, with site-specific hazard profiles and access constraints."))
+
+  (relation :industrial-cleaning-ops/assignedCrew
+    (:from :industrial-cleaning-ops/CleaningJob)
+    (:to :industrial-cleaning-ops/CleaningCrew)
+    (:foreign-key :industrial-cleaning-ops/entityId))
+
+  (relation :industrial-cleaning-ops/siteLocation
+    (:from :industrial-cleaning-ops/CleaningJob)
+    (:to :industrial-cleaning-ops/CleaningSite)
+    (:foreign-key :industrial-cleaning-ops/entityId))
+
+  (relation :industrial-cleaning-ops/supplyOrder
+    (:from :industrial-cleaning-ops/CleaningJob)
+    (:to :industrial-cleaning-ops/ChemicalSupplyOrder)
+    (:foreign-key :industrial-cleaning-ops/entityId))
+
+  (relation :industrial-cleaning-ops/safetyFlag
+    (:from :industrial-cleaning-ops/CleaningJob)
+    (:to :industrial-cleaning-ops/SafetyConcern)
+    (:foreign-key :industrial-cleaning-ops/entityId))
+
+  (relation :industrial-cleaning-ops/equipmentAssignment
+    (:from :industrial-cleaning-ops/CleaningCrew)
+    (:to :industrial-cleaning-ops/CleaningEquipment)
+    (:foreign-key :industrial-cleaning-ops/entityId))
+
+  (action :industrial-cleaning-ops/dispatch-cleaning-crew
+    (:target :industrial-cleaning-ops/CleaningJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign an available cleaning crew to a pending job, validating certification match and availability window before dispatch."))
+
+  (action :industrial-cleaning-ops/flag-safety-concern
+    (:target :industrial-cleaning-ops/SafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new safety concern record linked to an active job, capturing concern type, severity, and reporter details."))
+
+  (action :industrial-cleaning-ops/place-chemical-order
+    (:target :industrial-cleaning-ops/ChemicalSupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a new chemical or equipment supply order against a registered vendor, enforcing hazmat certification checks."))
+
+  (action :industrial-cleaning-ops/complete-cleaning-job
+    (:target :industrial-cleaning-ops/CleaningJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a job as completed, record final completion metrics, and trigger post-job safety review if hazardous materials were used."))
+
+  (action :industrial-cleaning-ops/schedule-equipment-inspection
+    (:target :industrial-cleaning-ops/CleaningEquipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Set or update the next inspection due date for a piece of cleaning equipment and log the inspection outcome."))
+
+)
