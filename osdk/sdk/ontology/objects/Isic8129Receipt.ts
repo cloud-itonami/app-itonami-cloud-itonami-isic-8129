@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CleaningJob } from './CleaningJob.js';
+import type { Isic8129SchemeEntry } from './Isic8129SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ChemicalSupplyOrder {
+export namespace Isic8129Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'expectedDelivery'
     | 'governanceStatus'
-    | 'isHazmatCertified'
-    | 'orderCode'
-    | 'orderDate'
-    | 'totalCost'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vendorName';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly orderJobs: $SingleLinkAccessor<CleaningJob>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8129SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,21 +58,9 @@ export namespace ChemicalSupplyOrder {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExpectedDelivery'
-     */
-    readonly expectedDelivery: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,27 +70,39 @@ export namespace ChemicalSupplyOrder {
     /**
      *   property status: active
      *
-     *   display name: 'IsHazmatCertified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isHazmatCertified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderCode'
+     *   display name: 'ReceiptId'
      */
-    readonly orderCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OrderDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly orderDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalCost'
+     *   display name: 'RootCid'
      */
-    readonly totalCost: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace ChemicalSupplyOrder {
     /**
      *   property status: active
      *
-     *   display name: 'VendorName'
+     *   display name: 'VerifiedAt'
      */
-    readonly vendorName: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ChemicalSupplyOrder, ChemicalSupplyOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8129Receipt, Isic8129Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ChemicalSupplyOrder.Props = keyof ChemicalSupplyOrder.Props,
-  > = $Osdk.Instance<ChemicalSupplyOrder, OPTIONS, K>;
+    K extends keyof Isic8129Receipt.Props = keyof Isic8129Receipt.Props,
+  > = $Osdk.Instance<Isic8129Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ChemicalSupplyOrder.Props = keyof ChemicalSupplyOrder.Props,
+    K extends keyof Isic8129Receipt.Props = keyof Isic8129Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ChemicalSupplyOrder extends $ObjectTypeDefinition {
+export interface Isic8129Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ChemicalSupplyOrder';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8129Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ChemicalSupplyOrder.ObjectSet;
-    props: ChemicalSupplyOrder.Props;
-    linksType: ChemicalSupplyOrder.Links;
-    strictProps: ChemicalSupplyOrder.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ChemicalSupplyOrder';
-    description: 'An order for cleaning chemicals or specialized equipment placed with a registered vendor for a specific job or crew.';
-    displayName: 'Chemical Supply Order';
+    objectSet: Isic8129Receipt.ObjectSet;
+    props: Isic8129Receipt.Props;
+    linksType: Isic8129Receipt.Links;
+    strictProps: Isic8129Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8129Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8129.';
+    displayName: 'ISIC-8129 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface ChemicalSupplyOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      orderJobs: $ObjectMetadata.Link<CleaningJob, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic8129SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,21 +193,9 @@ export interface ChemicalSupplyOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExpectedDelivery'
-       */
-      expectedDelivery: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,27 +205,39 @@ export interface ChemicalSupplyOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsHazmatCertified'
+       *   display name: 'OntologyVerificationState'
        */
-      isHazmatCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderCode'
+       *   display name: 'ReceiptId'
        */
-      orderCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      orderDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalCost'
+       *   display name: 'RootCid'
        */
-      totalCost: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,25 +253,25 @@ export interface ChemicalSupplyOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VendorName'
+       *   display name: 'VerifiedAt'
        */
-      vendorName: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ChemicalSupplyOrder';
+    rid: 'ri.Isic8129Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ChemicalSupplyOrder = {
+export const Isic8129Receipt = {
   type: 'object',
-  apiName: 'ChemicalSupplyOrder',
+  apiName: 'Isic8129Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ChemicalSupplyOrder',
+    rid: 'ri.Isic8129Receipt',
   },
-} satisfies ChemicalSupplyOrder & { internalDoNotUseMetadata: { rid: string } } as ChemicalSupplyOrder;
+} satisfies Isic8129Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8129Receipt;

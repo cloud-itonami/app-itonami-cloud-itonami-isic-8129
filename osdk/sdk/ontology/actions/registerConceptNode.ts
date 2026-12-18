@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace dispatchCleaningCrew {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    completionPercent: {
-      displayName: 'CompletionPercent';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,12 +47,6 @@ export namespace dispatchCleaningCrew {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,32 +59,32 @@ export namespace dispatchCleaningCrew {
       nullable: false;
       type: 'string';
     };
-    jobCode: {
-      displayName: 'JobCode';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    scheduledEnd: {
-      displayName: 'ScheduledEnd';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    scheduledStart: {
-      displayName: 'ScheduledStart';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    siteName: {
-      displayName: 'SiteName';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    status: {
-      displayName: 'Status';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,30 +104,34 @@ export namespace dispatchCleaningCrew {
   };
 
   /**
-   * Assign an available cleaning crew to a pending job, validating certification match and availability window before dispatch.
+   * Deterministically register a ISIC-8129 concept node from the official codebook.
    */
   export interface Params {
-    readonly completionPercent?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly jobCode: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly scheduledEnd?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduledStart: ActionParam.PrimitiveType<'timestamp'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly siteName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly status?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace dispatchCleaningCrew {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assign an available cleaning crew to a pending job, validating certification match and availability window before dispatch.
+     * Deterministically register a ISIC-8129 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: dispatchCleaningCrew.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<dispatchCleaningCrew.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Assign an available cleaning crew to a pending job, validating certification match and availability window before dispatch.
+ * Deterministically register a ISIC-8129 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [completionPercent]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} jobCode
- * @param {ActionParam.PrimitiveType<"timestamp">} [scheduledEnd]
- * @param {ActionParam.PrimitiveType<"timestamp">} scheduledStart
- * @param {ActionParam.PrimitiveType<"string">} siteName
- * @param {ActionParam.PrimitiveType<"string">} [status]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface dispatchCleaningCrew extends ActionDefinition<dispatchCleaningCrew.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'dispatchCleaningCrew';
-    description: 'Assign an available cleaning crew to a pending job, validating certification match and availability window before dispatch.';
-    displayName: 'Dispatch Cleaning Crew';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-8129 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      CleaningJob: {
+      Isic8129ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: dispatchCleaningCrew.ParamsDefinition;
-    rid: 'ri.action.dispatch-cleaning-crew';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'dispatch-cleaning-crew';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: dispatchCleaningCrew.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'dispatchCleaningCrew';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'dispatch-cleaning-crew';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const dispatchCleaningCrew: dispatchCleaningCrew = {
-  apiName: 'dispatchCleaningCrew',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'dispatch-cleaning-crew',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
